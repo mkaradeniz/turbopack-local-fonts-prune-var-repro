@@ -2,7 +2,7 @@ This is a [Next.js](https://nextjs.org/) template to use when reporting a [bug i
 
 ## turbopack-local-fonts-prune-var-repro
 
-This is a reproduction repository to reproduce problems with `turbopack`, `next/font`, and [`postcss-prune-var`](https://github.com/tomasklaen/postcss-prune-var).
+This is a reproduction repository to reproduce problems with `turbopack`, `next/font`, and [`postcss-prune-var`](https://github.com/tomasklaen/postcss-prune-var). Related issue: https://github.com/vercel/next.js/issues/83433
 
 ### Description
 
@@ -45,6 +45,15 @@ export default function RootLayout({
   /* [...] */
   --font-sans: var(--font-permanent-marker);
 }
+```
+
+```js
+// postcss.config.mjs
+const config = {
+  plugins: ['@tailwindcss/postcss', 'postcss-prune-var'],
+};
+
+export default config;
 ```
 
 If we now have `turbopack` enabled and `postcss-prune-var` installed and configured, `PermanentMarker.variable` is `undefined`. If we either disable `turbopack` or `postcss-prune-var` it does work.
